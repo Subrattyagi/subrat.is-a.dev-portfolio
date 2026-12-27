@@ -1,0 +1,353 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Sofia Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Sofia Sans Condensed", "Arial Narrow", sans-serif;
+  --font-mono: "Sofia Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --color-paper: #f4f5f2;
+  --color-ink: #1b2430;
+  --color-muted: #5c6773;
+  --color-line: #1b2430;
+  --color-accent: #c43f1a;
+  --color-grid: rgba(27, 36, 48, 0.11);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 118px;
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+.dark body,
+html.dark body {
+  background: #121820;
+  color: #eef2f5;
+}
+
+html.custom-cursor,
+html.custom-cursor * {
+  cursor: none !important;
+}
+
+html.custom-cursor input,
+html.custom-cursor textarea,
+html.custom-cursor select {
+  cursor: text !important;
+}
+
+::selection {
+  background: #c43f1a;
+  color: #f7f8f6;
+}
+
+:focus-visible {
+  outline: 2px solid #c43f1a;
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: 12px;
+  z-index: 80;
+  transform: translateY(-160%);
+  background: #1b2430;
+  color: #f7f8f6;
+  padding: 8px 12px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+.site-shell {
+  min-height: 100vh;
+  background-color: #f4f5f2;
+  background-image:
+    linear-gradient(var(--color-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.dark .site-shell {
+  background-color: #121820;
+  background-image:
+    linear-gradient(rgba(238, 242, 245, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(238, 242, 245, 0.08) 1px, transparent 1px);
+}
+
+.blueprint-page {
+  min-height: 100vh;
+  padding: 38px 38px 42px 46px;
+  box-sizing: border-box;
+}
+
+.blueprint-chrome {
+  position: fixed;
+  inset: 8px;
+  z-index: 60;
+  pointer-events: none;
+  border: 3px solid #1b2430;
+}
+
+.dark .blueprint-chrome {
+  border-color: #d7dee6;
+}
+
+.blueprint-mask {
+  position: fixed;
+  left: 11px;
+  right: 11px;
+  z-index: 50;
+  pointer-events: none;
+  background: #f4f5f2;
+}
+
+.dark .blueprint-mask {
+  background: #121820;
+}
+
+.blueprint-mask-top {
+  top: 11px;
+  height: 34px;
+}
+
+.blueprint-mask-bottom {
+  bottom: 11px;
+  height: 30px;
+}
+
+.blueprint-zones {
+  position: absolute;
+  color: #1b2430;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 22px;
+  letter-spacing: 0.08em;
+}
+
+.dark .blueprint-zones {
+  color: #eef2f5;
+}
+
+.blueprint-zones-top,
+.blueprint-zones-bottom {
+  left: 28px;
+  right: 12px;
+  display: flex;
+  justify-content: space-around;
+}
+
+.blueprint-zones-top {
+  top: 4px;
+}
+
+.blueprint-zones-bottom {
+  bottom: 4px;
+}
+
+.blueprint-zones-side {
+  top: 30px;
+  bottom: 30px;
+  left: 0;
+  width: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  align-items: center;
+}
+
+.blueprint-zones-side .is-active {
+  color: #c43f1a;
+}
+
+.blueprint-sheet {
+  min-width: 0;
+  max-width: 1760px;
+  margin: 0 auto;
+  border: 2px solid #1b2430;
+  background: transparent;
+}
+
+.dark .blueprint-sheet {
+  border-color: #d7dee6;
+}
+
+.sheet-rule {
+  border-color: #1b2430;
+}
+
+.dark .sheet-rule {
+  border-color: #d7dee6;
+}
+
+.btn-primary,
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 20px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease,
+    border-color 160ms ease,
+    transform 160ms ease;
+}
+
+.btn-primary {
+  background: #1b2430;
+  color: #f7f8f6;
+}
+
+.btn-primary:hover {
+  background: #c43f1a;
+}
+
+.btn-secondary {
+  border: 2px solid #1b2430;
+  color: inherit;
+}
+
+.btn-secondary:hover {
+  border-color: #c43f1a;
+  color: #c43f1a;
+}
+
+.dark .btn-primary {
+  background: #eef2f5;
+  color: #121820;
+}
+
+.dark .btn-primary:hover {
+  background: #c43f1a;
+  color: #f7f8f6;
+}
+
+.dark .btn-secondary {
+  border-color: #d7dee6;
+}
+
+.dark .btn-secondary:hover {
+  border-color: #c43f1a;
+  color: #f0a089;
+}
+
+.text-link {
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1.5px;
+}
+
+.text-link:hover {
+  color: #c43f1a;
+}
+
+.field {
+  width: 100%;
+  border: 1.5px solid #1b2430;
+  background: transparent;
+  padding: 10px 12px;
+  outline: none;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.field:focus {
+  border-color: #c43f1a;
+  box-shadow: 0 0 0 3px rgba(196, 63, 26, 0.16);
+}
+
+.dark .field {
+  border-color: #d7dee6;
+}
+
+.chip {
+  border: 1.5px solid #1b2430;
+  padding: 5px 10px;
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+.dark .chip {
+  border-color: #d7dee6;
+}
+
+@media (max-width: 720px) {
+  html {
+    scroll-padding-top: 96px;
+  }
+
+  .blueprint-page {
+    padding: 28px 16px 32px 26px;
+  }
+
+  .blueprint-chrome {
+    inset: 4px;
+  }
+
+  .blueprint-mask {
+    left: 7px;
+    right: 7px;
+  }
+
+  .blueprint-mask-top {
+    top: 7px;
+    height: 28px;
+  }
+
+  .blueprint-mask-bottom {
+    bottom: 7px;
+    height: 24px;
+  }
+
+  .blueprint-zones {
+    font-size: 11px;
+  }
+
+  .blueprint-zones-side {
+    width: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
